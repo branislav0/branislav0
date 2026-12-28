@@ -1,0 +1,37 @@
+name: Test card
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/test_card.py", ".github/workflows/test-card.yml"]
+
+permissions:
+  contents: write
+
+concurrency: test-card
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Draw the card
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/test_card.py tests.svg
+
+      # The card lives alone on the "output" branch as a single commit,
+      # so the daily update never adds commits to main.
+      - name: Publish to the output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w tests.svg)
+          tree=$(printf '100644 blob %s\ttests.svg\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "chore: update test card")
+          git push --force origin "$commit:refs/heads/output"
