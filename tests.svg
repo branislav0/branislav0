@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="t d">
+<title id="t">155 automated tests in 3 public repos</title>
+<desc id="d">network-scanner: 98, stashboard: 45, DeviceManagerTests: 12</desc>
+<style>
+text { font-family: "Segoe UI", -apple-system, Ubuntu, "Helvetica Neue", sans-serif; }
+.total { font-size: 52px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.label { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.note { font-size: 12px; fill: #8b949e; text-anchor: middle; }
+.name { font-size: 14px; fill: #c9d1d9; }
+.value { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: end; }
+</style>
+<rect x="0.5" y="0.5" width="494" height="194" rx="4.5" fill="#0d1117" stroke="#30363d"/>
+<path d="M185.5 28v139" stroke="#30363d"/>
+<text x="93" y="98" class="total">155</text>
+<text x="93" y="126" class="label">Automated Tests</text>
+<text x="93" y="147" class="note">in 3 public repos</text>
+<text x="212" y="50.5" class="name">network-scanner</text><text x="470" y="50.5" class="value">98</text><path d="M212 58.5h254.0a4 4 0 0 1 0 8h-254.0z" fill="#fff"/>
+<text x="212" y="92.5" class="name">stashboard</text><text x="470" y="92.5" class="value">45</text><path d="M212 100.5h114.5a4 4 0 0 1 0 8h-114.5z" fill="#fff"/>
+<text x="212" y="134.5" class="name">DeviceManagerTests</text><text x="470" y="134.5" class="value">12</text><path d="M212 142.5h27.6a4 4 0 0 1 0 8h-27.6z" fill="#fff"/>
+</svg>
